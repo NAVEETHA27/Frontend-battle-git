@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+/* ============================================================
+   NEURAL AI — Design System & CSS Variables
+   Color Palette: Arctic Powder, Mystic Mint, Forsythia,
+   Deep Saffron, Nocturnal Expedition, Oceanic Noir
+   ============================================================ */
+
+:root {
+  /* Official Brand Palette */
+  --arctic-powder:        #F1F6F4;
+  --mystic-mint:          #D9E8E2;
+  --forsythia:            #FFC801;
+  --deep-saffron:         #FF9932;
+  --nocturnal-expedition: #114C5A;
+  --oceanic-noir:         #172B36;
+
+  /* Semantic aliases */
+  --bg-primary:   var(--oceanic-noir);
+  --bg-secondary: var(--nocturnal-expedition);
+  --text-primary: var(--arctic-powder);
+  --text-secondary: var(--mystic-mint);
+  --accent-primary: var(--forsythia);
+  --accent-secondary: var(--deep-saffron);
+
+  /* Surfaces */
+  --glass-bg:     rgba(23, 43, 54, 0.6);
+  --glass-border: rgba(241, 246, 244, 0.08);
+  --card-bg:      rgba(17, 76, 90, 0.3);
+
+  /* Spacing */
+  --section-padding: clamp(80px, 10vw, 140px);
+
+  /* Border radius */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --r-2xl: 32px;
+
+  /* Shadows */
+  --shadow-glow-forsythia: 0 0 40px rgba(255, 200, 1, 0.25);
+  --shadow-glow-saffron:   0 0 40px rgba(255, 153, 50, 0.2);
+  --shadow-card:           0 8px 32px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover:     0 20px 60px rgba(0, 0, 0, 0.5);
+
+  /* Transitions */
+  --t-micro:  150ms ease-out;
+  --t-hover:  180ms ease-out;
+  --t-section: 350ms ease-in-out;
+  --t-page:    450ms ease-out;
+}
+
+/* ── Tailwind v4 theme extension ─────────────────────────── */
+@theme inline {
+  --color-arctic:   #F1F6F4;
+  --color-mint:     #D9E8E2;
+  --color-forsythia: #FFC801;
+  --color-saffron:  #FF9932;
+  --color-nocturnal: #114C5A;
+  --color-oceanic:  #172B36;
+}
+
+/* ── Base Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--oceanic-noir);
+  color: var(--arctic-powder);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Custom Scrollbar ────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--oceanic-noir); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--forsythia), var(--deep-saffron));
+  border-radius: 99px;
+}
+
+/* ── Selection ───────────────────────────────────────────── */
+::selection {
+  background: rgba(255, 200, 1, 0.25);
+  color: var(--arctic-powder);
+}
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+/* Page entry */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUpFast {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Loader */
+@keyframes loaderProgress {
+  0%   { width: 0%; }
+  60%  { width: 80%; }
+  100% { width: 100%; }
+}
+
+@keyframes loaderPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.9; }
+  50%       { transform: scale(1.08); opacity: 1; }
+}
+
+/* Floating */
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0) rotate(-1deg); }
+  33%       { transform: translate(12px, -18px) rotate(0deg); }
+  66%       { transform: translate(-8px, 10px) rotate(1deg); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0) rotate(1deg); }
+  50%       { transform: translate(-16px, -12px) rotate(-0.5deg); }
+}
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0); }
+  40%       { transform: translate(10px, -20px); }
+  80%       { transform: translate(-6px, 8px); }
+}
+
+/* Gradient mesh background */
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Orb pulse */
+@keyframes orbPulse {
+  0%, 100% { transform: scale(1);    opacity: 0.15; }
+  50%       { transform: scale(1.12); opacity: 0.22; }
+}
+
+/* Badge dot pulse */
+@keyframes dotPulse {
+  0%, 100% { box-shadow: 0 0 4px #10b981; }
+  50%       { box-shadow: 0 0 10px #10b981, 0 0 20px rgba(16,185,129,0.4); }
+}
+
+/* Glow pulse for CTA */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,200,1,0.3), 0 4px 20px rgba(255,153,50,0.2); }
+  50%       { box-shadow: 0 0 40px rgba(255,200,1,0.5), 0 8px 40px rgba(255,153,50,0.35); }
+}
+
+/* Particle rise */
+@keyframes particleRise {
+  0%   { transform: translateY(0)     scale(1); opacity: 0; }
+  8%   { opacity: 0.6; }
+  92%  { opacity: 0.2; }
+  100% { transform: translateY(-90vh) scale(0.3); opacity: 0; }
+}
+
+/* Network line draw */
+@keyframes lineDraw {
+  from { stroke-dashoffset: 1000; opacity: 0; }
+  to   { stroke-dashoffset: 0;    opacity: 0.35; }
+}
+
+/* Counter spin */
+@keyframes counterSpin {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Shimmer */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* Ripple */
+@keyframes rippleExpand {
+  0%   { width: 0; height: 0; opacity: 0.7; }
+  100% { width: 240px; height: 240px; opacity: 0; }
+}
+
+/* Chart line draw */
+@keyframes chartDraw {
+  from { stroke-dashoffset: 600; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Blink cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* Spin slow */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Heartbeat */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.3); }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+/* Gradient text */
+.gradient-text-forsythia {
+  background: linear-gradient(135deg, var(--forsythia) 0%, var(--deep-saffron) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-mint {
+  background: linear-gradient(135deg, var(--mystic-mint) 0%, var(--arctic-powder) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass card */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-xl);
+}
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+  border-radius: var(--r-xl);
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--forsythia), var(--deep-saffron), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Reveal animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+  transition: opacity 450ms ease-out, transform 450ms ease-out;
+}
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── Accessibility ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal, .reveal-left, .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
